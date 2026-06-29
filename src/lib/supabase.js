@@ -1,8 +1,13 @@
-import supabase from '@supabase/supabase-js';
+import dotenv from "dotenv";
+import { createClient } from "@supabase/supabase-js";
+
+dotenv.config();
 
 const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_KEY;
+const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+if (!supabaseUrl || !supabaseSecretKey) {
+  throw new Error("Missing Supabase environment variables");
+}
 
-export default supabase;
+export const supabase = createClient(supabaseUrl, supabaseSecretKey);
