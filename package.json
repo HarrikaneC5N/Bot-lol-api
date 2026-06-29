@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "start": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
   },
   "type": "module",
   "keywords": [],
@@ -15,6 +16,7 @@
     "@supabase/supabase-js": "^2.108.2",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "husky": "^9.1.7",
     "node": "^26.3.0",
     "nodemon": "^3.1.14"
   }
